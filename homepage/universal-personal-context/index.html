@@ -116,7 +116,7 @@
         <a class="go go-main" href="#install">Install on your Mac<svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
         <a class="go go-alt" href="https://github.com/CaoYuanpu/universal-personal-context">GitHub<svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
       </div>
-      <ul class="ticks"><li>One context for all your agents</li><li>Open source</li><li>Stored on your Mac</li><li>Uses your Claude subscription</li></ul>
+      <ul class="ticks"><li>One context for all your agents</li><li>Open source</li><li>Stored on your Mac</li><li>Uses your Claude or Codex subscription</li></ul>
     </div>
 
     <div class="scene" id="scene" aria-hidden="true">
@@ -229,7 +229,7 @@
                 <button class="tc done" style="--c:1;--r:6" data-thread="dentist"><span class="tc-t"><svg><use href="#i-done"/></svg>Book a dentist appointment</span><span class="tc-s">Booked for Dec 17 at 10:30</span><span class="tc-f"><em class="app chrome">Chrome</em><em class="plus">+1</em><time>14:20</time></span></button>
                 <button class="tc go" style="--c:2;--r:6" data-thread="passport" id="c-passport"><span class="tc-t"><svg><use href="#i-go"/></svg>Renew the passport</span><span class="tc-s">Form filled in; the photo is still needed</span><span class="tc-f"><em class="app chrome">Chrome</em><em class="plus">+1</em><time>14:10</time></span></button>
                 <button class="tc go" style="--c:3;--r:8" data-thread="gift"><span class="tc-t"><svg><use href="#i-go"/></svg>A birthday gift for Emma</span><span class="tc-s">Two picked, none ordered</span><span class="tc-f"><em class="app chrome">Chrome</em><time>16:45</time></span></button>
-                <button class="tc go" style="--c:2;--r:8" data-thread="tap"><span class="tc-t"><svg><use href="#i-go"/></svg>Fix the leaking kitchen tap</span><span class="tc-s">Plumber asked for photos; no reply yet</span><span class="tc-f"><em class="app messages">Messages</em><time>16:30</time></span></button>
+                <button class="tc go" style="--c:2;--r:8" data-thread="tap"><span class="tc-t"><svg><use href="#i-go"/></svg>Fix the leaking kitchen tap</span><span class="tc-s">Three photos sent to the plumber</span><span class="tc-f"><em class="app messages">Messages</em><time>16:30</time></span></button>
               </div>
             </div>
           </div>
@@ -275,7 +275,7 @@
       </div>
       <div class="how-it" data-reveal>
         <h3><svg viewBox="0 0 40 50" aria-hidden="true"><use href="#ac"/></svg>Organize them into threads, across apps and across days</h3>
-        <p><b class="kw" tabindex="0" data-tab="board" data-hit=".bw-upd">Every 15 minutes</b>, <b class="kw" tabindex="0" data-tab="board" data-hit=".tc">Claude Code</b> runs in the background with your own sign-in. It reads the new lines, plus any screenshot it asks to see, and says <b class="kw" tabindex="0" data-tab="activity" data-hit=".av-tchip">which thread each line belongs to</b> and where that thread now stands. So a hotel booked in Safari on Monday and a shuttle compared in Chrome on Tuesday end up in one thread.</p>
+        <p><b class="kw" tabindex="0" data-tab="board" data-hit=".bw-upd">Every 15 minutes</b>, <b class="kw" tabindex="0" data-tab="board" data-hit=".tc">Claude or Codex</b> runs in the background with your own sign-in. It reads the new lines, plus any screenshot it asks to see, and says <b class="kw" tabindex="0" data-tab="activity" data-hit=".av-tchip">which thread each line belongs to</b> and where that thread now stands. So a hotel booked in Safari on Monday and a shuttle compared in Chrome on Tuesday end up in one thread.</p>
       </div>
     </div>
   </div>
@@ -301,8 +301,8 @@
         <div class="deck-row" role="tablist" aria-label="Four agents, as examples">
           <button class="deck-card" role="tab" id="t-cc" aria-controls="p-cc" aria-selected="true"><small>01</small><b>Claude Code</b><span>“which airport shuttle should I book?”</span></button>
           <button class="deck-card" role="tab" id="t-cx" aria-controls="p-cx" aria-selected="false" tabindex="-1"><small>02</small><b>Codex</b><span>“finish the cover letter I started”</span></button>
-          <button class="deck-card" role="tab" id="t-pi" aria-controls="p-pi" aria-selected="false" tabindex="-1"><small>03</small><b>Pi</b><span>“write a follow-up to the plumber”</span></button>
-          <button class="deck-card" role="tab" id="t-hm" aria-controls="p-hm" aria-selected="false" tabindex="-1"><small>04</small><b>Hermes</b><span>“what’s left for Saturday’s party?”</span></button>
+          <button class="deck-card" role="tab" id="t-pi" aria-controls="p-pi" aria-selected="false" tabindex="-1"><small>03</small><b>Pi</b><span>“put the jobs I looked at this week in a table”</span></button>
+          <button class="deck-card" role="tab" id="t-hm" aria-controls="p-hm" aria-selected="false" tabindex="-1"><small>04</small><b>Hermes</b><span>“sum up what I read about sleep this week”</span></button>
         </div>
         <p class="slab"><svg aria-hidden="true"><use href="#sq"/></svg><b>Your personal context</b><span>Threads</span><span>Actions</span><span>Screenshots</span></p>
       </div>
@@ -355,20 +355,23 @@
         </div>
         <div class="pane" id="p-pi" role="tabpanel" aria-labelledby="t-pi" hidden>
           <div class="term-body tl fin pi">
-            <p class="tm-q"><span class="tl-q">write a follow-up to the plumber</span></p>
+            <p class="tm-q"><span class="tl-q">put the jobs I looked at this week in a table</span></p>
             <div class="tstep" data-st="1000">
               <p class="tm-pi"><b>[skill]</b> personal-context<span class="t-wait"> …</span><span class="t-done">:1-200 <em>(ctrl+o to expand)</em></span></p>
             </div>
             <div class="tstep" data-st="1900">
-              <p class="tm-pi"><b>$</b> personal-context search “plumber” <em>(timeout 60s)</em></p>
+              <p class="tm-pi"><b>$</b> personal-context search “job post” <em>(timeout 60s)</em></p>
               <div class="t-done">
-                <p class="tm-got"><svg viewBox="0 0 40 50"><use href="#ac"/></svg><span>thread “Fix the leaking kitchen tap”, in progress since <u class="fx">Tuesday</u></span></p>
-                <p class="tm-got"><svg viewBox="0 0 40 50"><use href="#ac"/></svg><span>message sent to the plumber at 4:18 pm, then <u class="fx">three photos</u> of the tap</span></p>
-                <p class="tm-got"><svg viewBox="0 0 40 50"><use href="#ac"/></svg><span><u class="fx">no reply</u> since</span></p>
+                <p class="tm-got"><svg viewBox="0 0 40 50"><use href="#ac"/></svg><span><u class="fx">five job posts</u> opened in Chrome, Tuesday to Thursday</span></p>
+                <p class="tm-got"><svg viewBox="0 0 40 50"><use href="#ac"/></svg><span>“Product designer at <u class="fx">Larkspur</u>” bookmarked on Tuesday</span></p>
+                <p class="tm-got"><svg viewBox="0 0 40 50"><use href="#ac"/></svg><span>thread “Apply for the designer role”: cover letter <u class="fx">started</u></span></p>
                 <p class="tm-pi tm-took"><em>Took 1.0s</em></p>
               </div>
             </div>
-            <p class="tstep tm-a tm-bare" data-st="say"><span>You wrote to him on <u class="fx">Tuesday</u> and sent <u class="fx">three photos</u> of the tap; there is <u class="fx">no reply</u> yet. I wrote a short follow-up that mentions the photos and asks if he can come this week. It is in <b>follow-up.txt</b>.</span></p>
+            <div class="tstep" data-st="900">
+              <p class="tm-pi"><b>write</b> jobs.csv</p>
+            </div>
+            <p class="tstep tm-a tm-bare" data-st="say"><span>You opened <u class="fx">five job posts</u> this week. They are in <b>jobs.csv</b>, with the company, the role, the link and the day you read each one. <u class="fx">Larkspur</u> is marked as <u class="fx">started</u>: you bookmarked it and began the cover letter. The other four you have only read.</span></p>
             <p class="tm-work"><b>⠋</b> Working…</p>
             <p class="tm-new tm-box"><span class="caret"></span></p>
             <p class="tm-foot"><span>~/Desktop</span><span>claude-sonnet-5-5 • medium</span></p>
@@ -376,21 +379,24 @@
         </div>
         <div class="pane" id="p-hm" role="tabpanel" aria-labelledby="t-hm" hidden>
           <div class="term-body tl fin hm">
-            <p class="tm-q tm-ruled"><b>❯</b> <span class="tl-q">what’s left for Saturday’s party?</span></p>
+            <p class="tm-q tm-ruled"><b>❯</b> <span class="tl-q">sum up what I read about sleep this week</span></p>
             <div class="tstep" data-st="900">
               <p class="tm-hm"><b>📚</b> Skill personal-context</p>
             </div>
-            <div class="tstep" data-st="1900">
-              <p class="tm-hm"><b>💻</b> $ personal-context search “birthday party”<span class="t-done"> <em>1.3s</em></span></p>
+            <div class="tstep" data-st="1700">
+              <p class="tm-hm"><b>💻</b> $ personal-context search “sleep”<span class="t-done"> <em>1.1s</em></span></p>
               <div class="t-done">
-                <p class="tm-got"><svg viewBox="0 0 40 50"><use href="#ac"/></svg><span>thread “Plan Maya’s birthday party”, in progress since Monday</span></p>
-                <p class="tm-got"><svg viewBox="0 0 40 50"><use href="#ac"/></svg><span>cake ordered Tuesday, pickup <u class="fx">Saturday 10 am</u>; invites sent to 12, <u class="fx">9 said yes</u></span></p>
-                <p class="tm-got"><svg viewBox="0 0 40 50"><use href="#ac"/></svg><span>balloons and candles <u class="fx">left in the cart</u> on Wednesday</span></p>
+                <p class="tm-got"><svg viewBox="0 0 40 50"><use href="#ac"/></svg><span><u class="fx">three articles</u> read in Chrome, “caffeine.pdf” in Preview</span></p>
+                <p class="tm-got"><svg viewBox="0 0 40 50"><use href="#ac"/></svg><span>your note “Sleep”: <u class="fx">up at 7 every day</u>, no phone in bed</span></p>
               </div>
             </div>
-            <div class="tstep tm-a tm-says" data-st="say"><p class="tm-hm-name">☤ Hermes</p><span>Two things. The balloons and candles are still <u class="fx">in the cart</u>, not ordered. Three of the twelve invites have no reply; <u class="fx">9 said yes</u>. The cake is ordered: pick it up <u class="fx">Saturday at 10 am</u>. Want a reminder on Friday evening?</span></div>
+            <div class="tstep" data-st="1300">
+              <p class="tm-hm"><b>📄</b> Fetch 3 pages<span class="t-done"> <em>3.8s</em></span></p>
+              <p class="tm-hm"><b>💻</b> $ pdftotext caffeine.pdf -<span class="t-done"> <em>0.2s</em></span></p>
+            </div>
+            <div class="tstep tm-a tm-says" data-st="say"><p class="tm-hm-name">☤ Hermes</p><span>You read <u class="fx">three articles</u> and one PDF. They agree on two things: get up at the <u class="fx">same time every day</u>, and have <u class="fx">no caffeine</u> in the six hours before bed. They disagree on naps. Your note already has the first one; caffeine is the one to add.</span></div>
             <p class="tm-work"><b>☤</b> Working…</p>
-            <p class="tm-fin">─ 7.4s · read 1 skill · ran 1 command</p>
+            <p class="tm-fin">─ 12.6s · read 1 skill · ran 2 commands</p>
             <p class="tm-new"><b>❯</b> <span class="caret"></span></p>
           </div>
         </div>
@@ -405,7 +411,7 @@
       <p class="ch-lab"><svg viewBox="0 0 40 50" aria-hidden="true"><use href="#ac"/></svg><b>03</b><span>Built in: Just Ask</span><i></i></p>
       <div class="ch-two">
         <h2 class="ch-h" data-reveal>Quick question? <span>Just Ask, right here.</span></h2>
-        <p class="ch-p" data-reveal>Press <span class="nw"><kbd>⌥</kbd> <kbd>⇧</kbd> <kbd>Space</kbd></span> in any app. <b>Just Ask</b> is a small box that comes built in, for a quick question about what's on your screen: no switching apps, no screenshot, no pasting. Claude answers through your own sign‑in, seeing the window in front of you and what you did before. To point at one thing, <b class="kw" tabindex="0" data-press="t-pen">circle it with the pen</b>.</p>
+        <p class="ch-p" data-reveal>Press <span class="nw"><kbd>⌥</kbd> <kbd>⇧</kbd> <kbd>Space</kbd></span> in any app. <b>Just Ask</b> is a small box that comes built in, for a quick question about what's on your screen: no switching apps, no screenshot, no pasting. Claude or Codex answers through your own sign‑in, seeing the window in front of you and what you did before. To point at one thing, <b class="kw" tabindex="0" data-press="t-pen">circle it with the pen</b>.</p>
       </div>
     </div>
     <div class="stage">
@@ -546,11 +552,11 @@
       <code class="cmd-text" tabindex="0">curl -fsSL https://raw.githubusercontent.com/CaoYuanpu/universal-personal-context/main/install.sh | bash</code>
       <button class="cmd-copy" type="button" aria-label="Copy the install line"><svg class="ico i-a"><use href="#i-copy"/></svg><svg class="ico i-b" viewBox="0 0 40 50"><use href="#ac"/></svg></button>
     </div>
-    <ul class="ticks"><li>macOS 13 or newer</li><li>Apple silicon</li><li>Needs a Claude subscription</li></ul>
+    <ul class="ticks"><li>macOS 13 or newer</li><li>Apple silicon</li><li>Needs a Claude or Codex subscription</li></ul>
     <ul class="notes">
       <li class="notes-ac" aria-hidden="true"><svg viewBox="0 0 40 50"><use href="#ac"/></svg></li>
       <li><h3><b>1</b>Paste the line</h3><p>In Terminal. Nothing has to be on the Mac first. A minute or two, and the app opens.</p></li>
-      <li><h3><b>2</b>Allow two permissions</h3><p>Accessibility and Screen Recording, which macOS lets only you turn on. Then sign in to Claude.</p></li>
+      <li><h3><b>2</b>Allow two permissions</h3><p>Accessibility and Screen Recording, which macOS lets only you turn on. Then pick Claude or Codex and sign in.</p></li>
       <li><h3><b>3</b>Connect your agents</h3><p>One click on Connect for each agent found on this Mac.</p></li>
     </ul>
   </div>

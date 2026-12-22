@@ -644,7 +644,7 @@
         ["16:31", "chrome", "Opened “Ceramic teapot, 600 ml” by link"],
         ["16:45", "chrome", "Opened “35 mm film camera” in a new tab"]] }] },
     tap: { st: "go", last: "Tue 12-08 16:30", title: "Fix the leaking kitchen tap",
-      sum: ["Messaged a plumber on Tuesday.", "Sent three photos of the tap when asked.", "No reply since."],
+      sum: ["Found a plumber nearby on Tuesday.", "Messaged them about the leaking tap.", "Sent three photos of it when asked."],
       days: [{ d: "Tue 12-08", t: "16:05", line: "Found a plumber and sent photos of the tap.", acts: [
         ["16:05", "chrome", "Opened “Plumbers near you” by search"],
         ["16:18", "messages", "Sent a message to the plumber"],

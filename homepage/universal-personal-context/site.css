@@ -213,7 +213,7 @@ h1 .ln > span { display: block; }
 @media (max-width: 760px) {
   .deck { padding: 14px; }
   .deck-row { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
-  .deck-card { padding: 14px 14px 14px; } .deck-card::after, .deck-card::before { display: none; } .deck-card:hover { transform: none; }
+  .deck-card { display: flex; flex-direction: column; justify-content: flex-start; padding: 14px 14px 14px; } .deck-card::after, .deck-card::before { display: none; } .deck-card:hover { transform: none; }
   .deck-card b { margin-top: 10px; } .deck-card span { min-height: 0; }
   .slab { margin-top: 8px; padding: 12px 14px; } .slab b { flex-basis: 60%; }
 }
@@ -229,9 +229,10 @@ h1 .ln > span { display: block; }
 .tm-hm { color: var(--tan); } .tm-hm b { font-weight: 400; margin-right: 4px; }
 .tl .tm-says { display: block; padding: 10px 0; border-block: 1px solid #2A2238; }
 .tm-hm-name { color: var(--nut); margin-bottom: 2px; }
-.tw .term-body { min-height: 492px; padding: 28px 32px 34px; }
+/* as tall as the longest of the four sessions, so the page below stays put when they take turns */
+.tw .term-body { min-height: 572px; padding: 28px 32px 34px; }
 .tw .term-body p { max-width: 62em; }
-@media (max-width: 700px) { .tw { font-size: 13px; } .tw .term-body { padding: 20px 18px 24px; min-height: 600px; } }
+@media (max-width: 700px) { .tw { font-size: 13px; } .tw .term-body { padding: 20px 18px 24px; min-height: 702px; } }
 /* under the window: how each page comes about, said small. A word with a dashed line under it lights its part of the window */
 .hows { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px clamp(28px, 6vw, 96px); margin-top: clamp(32px, 4vw, 52px); }
 .how-it { position: relative; padding-top: 18px; border-top: 1px solid rgba(255, 245, 230, .16); }
