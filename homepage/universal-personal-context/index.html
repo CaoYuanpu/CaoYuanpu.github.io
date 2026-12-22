@@ -1,0 +1,578 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Universal Personal Context</title>
+<meta name="description" content="Your agents, like Claude Code and Codex, start every session with no idea what you've been doing. This records what you do on your Mac, so they can look it up instead of asking you. Open source, and the record stays on your Mac.">
+<!-- A preview, until the project itself is public. -->
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://caoyuanpu.github.io/universal-personal-context/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://caoyuanpu.github.io/universal-personal-context/">
+<meta property="og:title" content="Universal Personal Context">
+<meta property="og:description" content="What you do today, squirreled away for your agents. A record of what you do on your Mac, for Claude Code and Codex to look up instead of asking you.">
+<meta name="color-scheme" content="light">
+<!-- The share card. Link previews want a full address here: change it, with the two above, if the page moves. -->
+<meta property="og:image" content="https://caoyuanpu.github.io/universal-personal-context/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="What you do today, squirreled away for your agents. An orange squirrel beside the headline.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#DFD5FF">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preload" href="fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="site.css">
+<script>document.documentElement.className = "js";</script>
+<script src="site.js" defer></script>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="vac" viewBox="0 0 240 260"><ellipse cx="80" cy="242" rx="66" ry="7" fill="#000" opacity=".08"/><rect x="28" y="220" width="96" height="18" rx="9" fill="#2B2E35"/><rect x="35" y="225" width="82" height="5" rx="2.5" fill="var(--v, #E4572E)"/><path d="M112 220L158 76" stroke="#C3C7CF" stroke-width="10" stroke-linecap="round"/><path d="M110 216L155 78" stroke="#E9EBEF" stroke-width="3" stroke-linecap="round"/><circle cx="112" cy="219" r="9" fill="#3A3E47"/><g transform="rotate(18 160 70)"><path d="M181 34h14a10 10 0 0 1 10 10v40a8 8 0 0 1-8 8h-14" fill="none" stroke="#2B2E35" stroke-width="9" stroke-linecap="round"/><rect x="143" y="48" width="34" height="52" rx="9" fill="#fff" stroke="var(--v, #E4572E)" stroke-width="2"/><rect x="151" y="58" width="18" height="32" rx="5" fill="var(--v, #E4572E)" opacity=".55"/><rect x="139" y="22" width="42" height="30" rx="10" fill="#2B2E35"/><circle cx="160" cy="37" r="7" fill="var(--v, #E4572E)"/><rect x="186" y="90" width="22" height="14" rx="4" fill="#3A3E47"/></g></symbol>
+  <symbol id="vacb" viewBox="0 0 240 260"><ellipse cx="120" cy="244" rx="70" ry="7" fill="#000" opacity=".08"/><rect x="66" y="222" width="108" height="18" rx="9" fill="#2B2E35"/><rect x="74" y="227" width="92" height="5" rx="2.5" fill="var(--v, #3B7DD8)"/><rect x="115" y="60" width="10" height="164" rx="5" fill="#C3C7CF"/><rect x="96" y="104" width="48" height="74" rx="15" fill="#fff" stroke="var(--v, #3B7DD8)" stroke-width="2"/><rect x="106" y="118" width="28" height="46" rx="9" fill="var(--v, #3B7DD8)" opacity=".5"/><rect x="100" y="78" width="40" height="30" rx="10" fill="#2B2E35"/><path d="M120 78V44a15 15 0 0 1 30 0v22" fill="none" stroke="#2B2E35" stroke-width="9" stroke-linecap="round"/><circle cx="120" cy="93" r="6" fill="var(--v, #3B7DD8)"/></symbol>
+  <symbol id="vach" viewBox="0 0 240 260"><ellipse cx="124" cy="196" rx="74" ry="7" fill="#000" opacity=".08"/><path d="M158 112l60 14v22l-60 12z" fill="#C3C7CF"/><rect x="58" y="100" width="108" height="64" rx="28" fill="#2B2E35"/><rect x="112" y="108" width="50" height="48" rx="14" fill="#fff" stroke="var(--v, #1F9E8F)" stroke-width="2"/><rect x="122" y="118" width="30" height="28" rx="8" fill="var(--v, #1F9E8F)" opacity=".5"/><path d="M70 160c-8 36 40 44 60 22" fill="none" stroke="#2B2E35" stroke-width="12" stroke-linecap="round"/><circle cx="86" cy="130" r="8" fill="var(--v, #1F9E8F)"/></symbol>
+  <symbol id="sq" viewBox="0 0 64 64">
+    <g transform="translate(3 2.5)" fill="currentColor">
+      <path d="M30 56 C16 56 6 47 6 34 C6 25 12 22 12 15 C12 10 9 8.5 6 8.5 C10 2.5 22 2 27 9 C31 15 26 22 23.5 28 C21 35 23 46 30 52 Z"/>
+      <path d="M29.5 56 C26.5 45 30 33 40 28 C49.5 33 52.5 45 49.5 56 Z"/>
+      <path d="M35.2 18 C33.4 13 34 9 36.2 6.1 C40.2 7.5 43.2 10.5 43.8 14.5 Z"/>
+      <path fill-rule="evenodd" d="M43 13.1a9.2 9.2 0 1 0 0 18.4a9.2 9.2 0 1 0 0-18.4z M46.1 18.8a2.1 2.1 0 1 0 0 4.2a2.1 2.1 0 1 0 0-4.2z"/>
+    </g>
+  </symbol>
+  <symbol id="ac" viewBox="0 0 40 50" overflow="visible">
+    <clipPath id="ac-cap"><path d="M3.5 21.5 C3.5 12.5 10.5 7 20 7 C29.5 7 36.5 12.5 36.5 21.5 C36.5 23.6 35 25 32.8 25 H7.2 C5 25 3.5 23.6 3.5 21.5Z"/></clipPath>
+    <clipPath id="ac-top"><path d="M0 0 H40 V20.2 H0Z"/></clipPath>
+    <clipPath id="ac-nut"><path d="M7 23 H33 C34 34 28.5 43.5 21.2 47.3 Q20 49.6 18.8 47.3 C11.5 43.5 6 34 7 23Z"/></clipPath>
+    <path d="M20 8 C20 4.6 21.8 2.6 25.4 2" fill="none" stroke="var(--cap, #5B2A11)" stroke-width="3" stroke-linecap="round"/>
+    <path fill="var(--nut, #FFD9A0)" d="M7 23 H33 C34 34 28.5 43.5 21.2 47.3 Q20 49.6 18.8 47.3 C11.5 43.5 6 34 7 23Z"/>
+    <g clip-path="url(#ac-nut)">
+      <path fill="#B4691C" opacity=".26" d="M36 22 V50 H18 C24.5 45.5 29.6 37 29.4 22Z"/>
+      <path fill="#B4691C" opacity=".36" d="M5 22 H35 V27.6 C27 29.6 13 29.6 5 27.6Z"/>
+      <path fill="none" stroke="#FFF8EA" stroke-width="2" stroke-linecap="round" opacity=".85" d="M12.2 32.6 C12.8 36 14.2 39 16.2 41.4"/>
+    </g>
+    <path fill="var(--cap, #5B2A11)" d="M3.5 21.5 C3.5 12.5 10.5 7 20 7 C29.5 7 36.5 12.5 36.5 21.5 C36.5 23.6 35 25 32.8 25 H7.2 C5 25 3.5 23.6 3.5 21.5Z"/>
+    <g clip-path="url(#ac-cap)">
+      <g clip-path="url(#ac-top)" fill="none" stroke="#FFD9A0" stroke-width=".9" opacity=".24">
+        <path d="M-3 20 L12 5 M4.5 20.5 L20 5 M12.5 20.5 L28 5 M20.5 20.5 L36 5 M28.5 20.5 L43 6"/>
+        <path d="M43 20 L28 5 M35.5 20.5 L20 5 M27.5 20.5 L12 5 M19.5 20.5 L4 5 M11.5 20.5 L-3 6"/>
+      </g>
+      <path fill="#FFD9A0" opacity=".2" d="M2 20.2 H38 V26 H2Z"/>
+      <path fill="#1B1426" opacity=".16" d="M40 6 V26 H26 C31.5 21 33 14 30.5 8Z"/>
+    </g>
+  </symbol>
+  <symbol id="ac-line" viewBox="0 0 40 50" overflow="visible">
+    <g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M20 8 C20 4.5 22 2.5 25.5 2"/>
+      <path d="M3 21 C3 12 10 7 20 7 C30 7 37 12 37 21 C37 23 35.5 24.5 33 24.5 H7 C4.5 24.5 3 23 3 21Z"/>
+      <path d="M7.5 27 H32.5 C32.5 37 27 45 20 48.5 C13 45 7.5 37 7.5 27Z"/>
+    </g>
+  </symbol>
+  <symbol id="i-copy" viewBox="0 0 16 16"><g fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5.5" y="5.5" width="8" height="8" rx="1.8"/><path d="M10.5 3.5V3.3A1.8 1.8 0 0 0 8.7 1.5H3.3A1.8 1.8 0 0 0 1.5 3.3v5.4a1.8 1.8 0 0 0 1.8 1.8h.2"/></g></symbol>
+  <symbol id="i-arrow" viewBox="0 0 16 16"><path d="M3 8h9.5M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-go" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6.2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 4.6v3.6l2.3 1.4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></symbol>
+  <symbol id="i-done" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6.2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M5.3 8.2l1.9 1.9 3.6-3.9" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</svg>
+
+<a class="skip" href="#main">Skip to the page</a>
+
+<header class="nav" id="nav">
+  <i class="prog" id="prog" aria-hidden="true"></i>
+  <div class="wrap nav-in">
+    <a class="brand" href="#top" aria-label="Universal Personal Context, top of the page"><svg class="brand-sq"><use href="#sq"/></svg><span>Universal Personal Context</span></a>
+    <nav class="nav-links" aria-label="Sections">
+      <a href="#look">Personal context</a>
+      <a href="#agents">Agents</a>
+      <a href="#ask">Just Ask</a>
+      <a href="#privacy">Privacy</a>
+    </nav>
+    <a class="nav-gh" href="https://github.com/CaoYuanpu/universal-personal-context">GitHub</a>
+    <a class="btn" href="#install">Install</a>
+  </div>
+</header>
+
+<main id="main">
+
+<section class="hero" id="top">
+  <div class="sky" aria-hidden="true">
+    <i class="dots" data-fade="82 34 75 85 10 72"></i>
+    <b class="plus" style="left:47%;top:15%">+</b><b class="plus" style="left:94.5%;top:63%">+</b><b class="plus" style="left:3%;top:82%">+</b>
+    <svg class="float f1" viewBox="0 0 40 50"><use href="#ac-line"/></svg>
+    <svg class="float f2" viewBox="0 0 40 50"><use href="#ac-line"/></svg>
+    <svg class="float f3" viewBox="0 0 40 50"><use href="#ac-line"/></svg>
+    <svg class="float f4" viewBox="0 0 40 50"><use href="#ac-line"/></svg>
+    <svg class="float f5" viewBox="0 0 40 50"><use href="#ac-line"/></svg>
+  </div>
+  <p class="rail" aria-hidden="true"><span>Recording on your Mac</span><i></i><span>Click the sky to stash one</span></p>
+  <div class="wrap hero-in">
+    <div class="hero-copy">
+      <p class="eyebrow"><i></i><b id="count">412</b> user actions recorded this week</p>
+      <h1><span class="ln"><span>What you do today,</span></span> <span class="ln"><span>squirreled away</span></span> <span class="ln"><span>for your agents</span></span></h1>
+      <p class="hero-lead"><b>Your agents, like Claude Code and Codex, start every session with no idea what you've been doing.</b> This records what you do on your Mac, so they can look it up instead of asking you.</p>
+      <div class="hero-go">
+        <a class="go go-main" href="#install">Install on your Mac<svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        <a class="go go-alt" href="https://github.com/CaoYuanpu/universal-personal-context">GitHub<svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      </div>
+      <ul class="ticks"><li>One context for all your agents</li><li>Open source</li><li>Stored on your Mac</li><li>Uses your Claude subscription</li></ul>
+    </div>
+
+    <div class="scene" id="scene" aria-hidden="true">
+      <svg class="scene-svg" viewBox="0 0 640 520">
+        <g transform="translate(211 73.1) scale(-7.4 7.4) translate(-64 0)">
+          <g transform="translate(3 2.5)" fill="#F0642A">
+            <g id="sqAll">
+              <path id="sqTail" d="M30 56 C16 56 6 47 6 34 C6 25 12 22 12 15 C12 10 9 8.5 6 8.5 C10 2.5 22 2 27 9 C31 15 26 22 23.5 28 C21 35 23 46 30 52 Z"/>
+              <path id="sqStripe" d="M26 51.5 C17 50 10.6 43 10.6 34 C10.6 27 16 22.5 16.8 15.5 C17.2 12 15.6 9.4 12.6 8 C17 7.6 20.6 10.6 20.4 15.6 C20 23 14.6 28 14.6 34 C14.6 41 18.5 46.5 26 49.5 Z" fill="#FFE9D2"/>
+              <g id="sqUp">
+                <path id="sqArmF" d="M47.2 38.1 Q47.9 43.2 50.1 43.6" fill="none" stroke="#D5521D" stroke-width="3" stroke-linecap="round"/>
+                <circle id="sqPawF" cx="50.1" cy="43.6" r="1.9" fill="#D5521D"/>
+                <path d="M29.5 56 C26.5 45 30 33 40 28 C49.5 33 52.5 45 49.5 56 Z"/>
+                <ellipse cx="44" cy="46.5" rx="4.6" ry="8" fill="#FFE9D2"/>
+                <g id="sqHead">
+                  <g id="sqEarF" fill="#D5521D"><path transform="translate(4.6 1.6)" d="M35.2 18 C33.4 13 34 9 36.2 6.1 C40.2 7.5 43.2 10.5 43.8 14.5 Z"/></g>
+                  <g id="sqEar"><path d="M35.2 18 C33.4 13 34 9 36.2 6.1 C40.2 7.5 43.2 10.5 43.8 14.5 Z"/><path d="M37.3 15.6 C36.5 12.9 36.7 10.4 37.6 8.7 C39.7 9.9 41.3 11.7 41.9 13.9 Z" fill="#FFD2B0"/></g>
+                  <circle cx="43" cy="22.3" r="9.2"/>
+                  <ellipse cx="50.5" cy="24.5" rx="3.1" ry="2.7"/>
+                  <circle cx="48.2" cy="26.5" r="2.3" fill="#FFC9A6" opacity=".9"/>
+                  <g id="sqWh" fill="none" stroke="#1B1426" stroke-width=".4" stroke-linecap="round"><path d="M52.4 25.3 L57.2 24.2"/><path d="M52.2 26.6 L56.8 27.7"/></g>
+                  <circle id="sqNose" cx="53.1" cy="23.4" r="1.05" fill="#5B2A11"/>
+                  <ellipse id="sqEye" cx="46.1" cy="20.9" rx="2.1" ry="2.1" fill="#1B1426"/>
+                  <circle id="sqGlint" cx="46.8" cy="20.2" r=".55" fill="#FFF5E6"/>
+                  <path id="sqSmile" d="M43.9 21.7 Q46.1 18.7 48.3 21.7" fill="none" stroke="#1B1426" stroke-width=".95" stroke-linecap="round" opacity="0"/>
+                </g>
+              </g>
+              <g id="sqLeg">
+                <ellipse cx="35.2" cy="51.2" rx="6.4" ry="6.2"/>
+                <path d="M41.4 52.8 C41.9 48.4 39.3 45.1 35.4 45 C33.9 45 32.5 45.5 31.4 46.4" fill="none" stroke="#C84E1B" stroke-width="1" stroke-linecap="round"/>
+                <path d="M35.6 57 C35.6 53.3 45 53.1 46.2 56.2 L46.2 57 Z"/>
+                <path d="M36.2 55.6 C37.4 53.4 44.6 53.3 46 56" fill="none" stroke="#C84E1B" stroke-width=".9" stroke-linecap="round"/>
+              </g>
+            </g>
+          </g>
+        </g>
+        <g id="dirt" fill="#16111F"></g>
+        <g id="spark" fill="#F0642A"></g>
+        <use id="mv2" href="#ac" width="40" height="50" opacity="0"/>
+        <use id="mv" href="#ac" width="40" height="50" opacity="0"/>
+        <g transform="translate(211 73.1) scale(-7.4 7.4) translate(-64 0)" pointer-events="none">
+          <g transform="translate(3 2.5)">
+            <g id="sqAllTop"><g id="sqUpTop" fill="none" stroke-linecap="round">
+              <path id="sqArmNo" d="M45.6 38.4 Q46.6 43.6 51.6 42.6" stroke="#C84E1B" stroke-width="4"/>
+              <path id="sqArmN" d="M45.6 38.4 Q46.6 43.6 51.6 42.6" stroke="#F0642A" stroke-width="3.1"/>
+              <circle id="sqPawN" cx="51.6" cy="42.6" r="2" fill="#F0642A" stroke="#C84E1B" stroke-width=".45"/>
+            </g></g>
+          </g>
+        </g>
+      </svg>
+      <p class="tag" id="tag0"><b>You, on Monday</b>booked a flight, <em class="ka">Fri 2:20 pm</em></p>
+      <p class="tag" id="tag1"><b>You, on Monday</b>booked <em class="kb">the Seaside Inn</em></p>
+      <div class="chip" id="chip">
+        <p class="chip-who">You, on Thursday</p>
+        <p>which airport shuttle should I book?</p>
+        <p class="chip-who chip-who2">Claude Code</p>
+        <p class="chip-l2"><span id="chipWait">checking what you did this week…</span><span id="chipAns"><em class="ka" id="ansA">Fri 2:20 pm</em><span id="ansRest">, <em class="kb" id="ansB">to the Seaside Inn</em>: the 3:45</span></span></p>
+      </div>
+    </div>
+  </div>
+  <p class="sr">An animation: on Monday you book a flight that lands on Friday at 2:20 pm, and a hotel, the Seaside Inn. Each turns into an acorn that the squirrel buries. On Thursday you ask Claude Code which airport shuttle to book; the squirrel digs both acorns up and hands them over, and Claude Code answers: Friday 2:20 pm, to the Seaside Inn: the 3:45.</p>
+</section>
+
+<section class="under" id="look">
+  <svg class="courier" id="courier" viewBox="0 0 40 50" aria-hidden="true"><use href="#ac"/></svg>
+  <svg class="ground" viewBox="0 0 1440 64" preserveAspectRatio="none" aria-hidden="true"><path d="M0 34 C200 12 420 30 700 26 S1180 8 1440 22 V64 H0Z"/></svg>
+  <div class="wrap">
+    <div class="chap">
+      <p class="ch-lab"><svg viewBox="0 0 40 50" aria-hidden="true"><use href="#ac"/></svg><b>01</b><span>Build your personal context</span><i></i></p>
+      <div class="ch-two">
+        <h2 class="ch-h" data-reveal>Build your <span>personal context.</span></h2>
+        <p class="ch-p" data-reveal>Use your Mac as you always do. Every click, page and sentence you type is noted as it happens, then sorted into <b>threads</b>: the things you are getting done, like a trip, a purchase or an application. Across apps, across days, and all of it on your Mac.</p>
+      </div>
+    </div>
+
+    <div class="stage">
+      <div class="bw">
+        <div class="bw-bar">
+          <span class="bw-mark"><svg><use href="#sq"/></svg></span>
+          <div class="bw-seg" role="tablist" aria-label="Pages of the app">
+            <button role="tab" id="t-activity" aria-controls="p-activity" aria-selected="false" tabindex="-1">Activity</button>
+            <button role="tab" id="t-board" aria-controls="p-board" aria-selected="true">Threads</button>
+          </div>
+          <p class="bw-date"><span>‹</span><b>Tuesday, December 8</b><span>›</span></p>
+          <span class="bw-rec" id="rec"><i></i><span>Recording</span></span>
+        </div>
+        <div class="pane" id="p-activity" role="tabpanel" aria-labelledby="t-activity" hidden>
+          <div class="act" id="act"></div>
+        </div>
+        <div class="pane" id="p-board" role="tabpanel" aria-labelledby="t-board">
+        <div class="bw-scroll">
+          <div class="bw-body">
+            <div class="bw-head">
+              <b>Threads</b><span>Dec 7 – 13, 2026</span><span class="bw-upd">Updated <em id="upd">11:12</em></span>
+              <span class="bw-legend"><i class="lg-go"></i>In progress<i class="lg-done"></i>Done</span>
+            </div>
+            <div class="wk" id="wk">
+              <div class="wk-days">
+                <span></span>
+                <span><small>Mon</small>7</span><span><small>Tue</small>8</span><span><small>Wed</small>9</span><span class="today"><small>Thu</small><b>10</b></span><span class="off"><small>Fri</small>11</span><span class="off"><small>Sat</small>12</span><span class="off"><small>Sun</small>13</span>
+              </div>
+              <div class="wk-grid">
+                <i class="col-today"></i>
+                <span class="hr" style="--r:1">09:00</span><span class="hr" style="--r:2">10:00</span><span class="hr" style="--r:3">11:00</span><span class="hr" style="--r:4">12:00</span><span class="hr" style="--r:5">13:00</span><span class="hr" style="--r:6">14:00</span><span class="hr" style="--r:7">15:00</span><span class="hr" style="--r:8">16:00</span>
+
+                <button class="tc go" style="--c:2;--r:1" data-thread="miami" id="c-miami"><span class="tc-t"><svg><use href="#i-go"/></svg>Book the Miami trip</span><span class="tc-s">Hotel booked; comparing airport shuttles</span><span class="tc-f"><em class="app chrome">Chrome</em><em class="plus">+2</em><time>09:40</time></span></button>
+                <button class="tc done" style="--c:1;--r:2" data-thread="report"><span class="tc-t"><svg><use href="#i-done"/></svg>Quarterly report for the team</span><span class="tc-s">Sent to the team on Monday morning</span><span class="tc-f"><em class="app keynote">Keynote</em><em class="plus">+2</em><time>10:15</time></span></button>
+                <button class="tc go" style="--c:3;--r:3" data-thread="role"><span class="tc-t"><svg><use href="#i-go"/></svg>Apply for the designer role</span><span class="tc-s">CV updated; cover letter half written</span><span class="tc-f"><em class="app pages">Pages</em><em class="plus">+1</em><time>11:05</time></span></button>
+                <button class="tc go" style="--c:4;--r:3" data-thread="slides"><span class="tc-t"><svg><use href="#i-go"/></svg>Slides for Friday's review</span><span class="tc-s">8 of 12 slides drafted; the charts are open</span><span class="tc-f"><em class="app keynote">Keynote</em><em class="plus">+1</em><time>11:10</time></span></button>
+                <button class="tc done" style="--c:1;--r:6" data-thread="dentist"><span class="tc-t"><svg><use href="#i-done"/></svg>Book a dentist appointment</span><span class="tc-s">Booked for Dec 17 at 10:30</span><span class="tc-f"><em class="app chrome">Chrome</em><em class="plus">+1</em><time>14:20</time></span></button>
+                <button class="tc go" style="--c:2;--r:6" data-thread="passport" id="c-passport"><span class="tc-t"><svg><use href="#i-go"/></svg>Renew the passport</span><span class="tc-s">Form filled in; the photo is still needed</span><span class="tc-f"><em class="app chrome">Chrome</em><em class="plus">+1</em><time>14:10</time></span></button>
+                <button class="tc go" style="--c:3;--r:8" data-thread="gift"><span class="tc-t"><svg><use href="#i-go"/></svg>A birthday gift for Emma</span><span class="tc-s">Two picked, none ordered</span><span class="tc-f"><em class="app chrome">Chrome</em><time>16:45</time></span></button>
+                <button class="tc go" style="--c:2;--r:8" data-thread="tap"><span class="tc-t"><svg><use href="#i-go"/></svg>Fix the leaking kitchen tap</span><span class="tc-s">Plumber asked for photos; no reply yet</span><span class="tc-f"><em class="app messages">Messages</em><time>16:30</time></span></button>
+              </div>
+            </div>
+          </div>
+        </div>
+        </div>
+        <div class="pane" id="p-thread" role="tabpanel" aria-labelledby="t-board" hidden>
+        <div class="th">
+          <button class="th-back" type="button" data-go="board">‹ Threads</button>
+          <div class="th-card">
+            <p class="th-meta"><span class="st-go"><svg><use href="#i-go"/></svg>In progress</span>Last worked on Tue 12-08 09:40</p>
+            <h3>Book the Miami trip</h3>
+            <ul class="th-sum">
+              <li data-i="0">Flights booked for Dec 18 to 25, two travellers.</li>
+              <li data-i="1">Hotel booked on Monday: the Seaside Inn, seven nights.</li>
+              <li data-i="2">Compared two airport shuttles on Tuesday. None booked yet.</li>
+            </ul>
+          </div>
+          <div class="th-card">
+            <p class="th-day">Tue 12-08</p>
+            <p class="th-line" data-i="3"><time>09:31</time>Compared two shuttles from the Miami airport and left without booking.</p>
+            <ul class="th-acts">
+              <li data-i="4"><time>09:31</time><i class="d chrome"></i>Typed “miami airport shuttle south beach” into the address bar, then Enter</li>
+              <li data-i="5"><time>09:33</time><i class="d chrome"></i>Opened “Shared shuttle, MIA to South Beach” by link</li>
+              <li data-i="6"><time>09:36</time><i class="d chrome"></i>Opened “Private car, MIA” in a new tab</li>
+              <li data-i="7"><time>09:40</time><i class="d chrome"></i>Went back to the tab “Shared shuttle”, stayed 41 s, then closed it</li>
+            </ul>
+            <p class="th-day">Mon 12-07</p>
+            <p class="th-line" data-i="8"><time>21:02</time>Booked the Seaside Inn for seven nights.</p>
+            <ul class="th-acts">
+              <li data-i="9"><time>21:09</time><i class="d safari"></i>Clicked the button “Reserve”</li>
+              <li data-i="10"><time>21:14</time><i class="d safari"></i>Opened “Your booking is confirmed” by the form</li>
+              <li data-i="11"><time>21:15</time><i class="d notes"></i>Typed “hotel done, shuttle next” in the note “Miami”</li>
+            </ul>
+          </div>
+        </div>
+        </div>
+      </div>
+    </div>
+    <div class="hows">
+      <div class="how-it" data-reveal>
+        <h3><svg viewBox="0 0 40 50" aria-hidden="true"><use href="#ac"/></svg>Capture your actions, not a screen recording</h3>
+        <p>A screenshot shows what was on screen. An action shows what you chose. A system recorder uses macOS <b class="kw" tabindex="0" data-tab="activity" data-hit=".av-lines">Accessibility</b> to see what each click and keystroke landed on: the button's name, the field, the menu item. A <b class="kw" tabindex="0" data-tab="activity" data-hit=".av-pages">browser extension</b> does the same inside web pages. After each action, <b class="kw" tabindex="0" data-tab="activity" data-hit=".av-shots">one picture</b> is taken of the result.</p>
+      </div>
+      <div class="how-it" data-reveal>
+        <h3><svg viewBox="0 0 40 50" aria-hidden="true"><use href="#ac"/></svg>Organize them into threads, across apps and across days</h3>
+        <p><b class="kw" tabindex="0" data-tab="board" data-hit=".bw-upd">Every 15 minutes</b>, <b class="kw" tabindex="0" data-tab="board" data-hit=".tc">Claude Code</b> runs in the background with your own sign-in. It reads the new lines, plus any screenshot it asks to see, and says <b class="kw" tabindex="0" data-tab="activity" data-hit=".av-tchip">which thread each line belongs to</b> and where that thread now stands. So a hotel booked in Safari on Monday and a shuttle compared in Chrome on Tuesday end up in one thread.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="tapes" aria-hidden="true">
+  <div class="tape a"><div class="tape-in"><span>booked the Seaside Inn</span><span>read the passport photo rules</span><span>compared two airport shuttles</span><span>updated the CV</span><span>sent the quarterly report</span><span>booked the dentist for Dec 17</span><span>picked two gifts for Emma</span><span>sent the plumber three photos</span><span>booked the Seaside Inn</span><span>read the passport photo rules</span><span>compared two airport shuttles</span><span>updated the CV</span><span>sent the quarterly report</span><span>booked the dentist for Dec 17</span><span>picked two gifts for Emma</span><span>sent the plumber three photos</span></div></div>
+  <div class="tape b"><div class="tape-in"><span>the job post I saw this morning</span><span>carry on with what I was doing</span><span>what have I been working on this week?</span><span>where did I leave off with the booking?</span><span>the shoes I was looking at yesterday</span><span>that article I had open on Monday</span><span>the job post I saw this morning</span><span>carry on with what I was doing</span><span>what have I been working on this week?</span><span>where did I leave off with the booking?</span><span>the shoes I was looking at yesterday</span><span>that article I had open on Monday</span><span>the job post I saw this morning</span><span>carry on with what I was doing</span><span>what have I been working on this week?</span><span>where did I leave off with the booking?</span><span>the shoes I was looking at yesterday</span><span>that article I had open on Monday</span></div></div>
+</div>
+
+<section class="sec lilac" id="agents">
+  <div class="wrap">
+    <div class="chap">
+      <p class="ch-lab"><svg viewBox="0 0 40 50" aria-hidden="true"><use href="#ac"/></svg><b>02</b><span>Hand it to your agents</span><i></i></p>
+      <div class="ch-two">
+        <h2 class="ch-h" data-reveal>Hand it <span>to your agents.</span></h2>
+        <p class="ch-p" data-reveal>Talk to your agent the way you'd talk to someone who's been sitting next to you the whole time. No need to catch it up: it checks your <b>threads</b> by itself. One command connects every agent that loads <span class="nw"><b>skills</b>: <code>upc skill install</code></span></p>
+      </div>
+    </div>
+
+    <div class="stage">
+      <div class="deck" id="deck">
+        <div class="deck-row" role="tablist" aria-label="Four agents, as examples">
+          <button class="deck-card" role="tab" id="t-cc" aria-controls="p-cc" aria-selected="true"><small>01</small><b>Claude Code</b><span>“which airport shuttle should I book?”</span></button>
+          <button class="deck-card" role="tab" id="t-cx" aria-controls="p-cx" aria-selected="false" tabindex="-1"><small>02</small><b>Codex</b><span>“finish the cover letter I started”</span></button>
+          <button class="deck-card" role="tab" id="t-pi" aria-controls="p-pi" aria-selected="false" tabindex="-1"><small>03</small><b>Pi</b><span>“write a follow-up to the plumber”</span></button>
+          <button class="deck-card" role="tab" id="t-hm" aria-controls="p-hm" aria-selected="false" tabindex="-1"><small>04</small><b>Hermes</b><span>“what’s left for Saturday’s party?”</span></button>
+        </div>
+        <p class="slab"><svg aria-hidden="true"><use href="#sq"/></svg><b>Your personal context</b><span>Threads</span><span>Actions</span><span>Screenshots</span></p>
+      </div>
+      <div class="tw" id="tw">
+        <div class="tw-bar">
+          <i></i><i></i><i></i>
+          <span class="tw-who" id="twWho">Claude Code</span>
+          <button class="tw-again" id="twAgain" type="button" aria-label="Play again"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M13 8a5 5 0 1 1-1.6-3.7M13 2.5v2.4h-2.4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Replay</button>
+        </div>
+        <div class="pane" id="p-cc" role="tabpanel" aria-labelledby="t-cc">
+          <div class="term-body tl fin">
+            <p class="tm-q"><b>❯</b> <span class="tl-q">which airport shuttle should I book?</span></p>
+            <div class="tstep" data-st="1200">
+              <p class="tm-tool"><i></i><span>Skill(personal-context)</span></p>
+              <p class="tm-sub"><span class="t-wait">Loading…</span><span class="t-done">Loaded skill</span></p>
+            </div>
+            <div class="tstep" data-st="2000">
+              <p class="tm-run"><span class="t-wait">Running 1 shell command…</span><span class="t-done">Ran 1 shell command</span></p>
+              <p class="tm-sub">$ personal-context search “Miami trip”</p>
+              <div class="t-done">
+                <p class="tm-got"><svg viewBox="0 0 40 50"><use href="#ac"/></svg><span>thread “Book the Miami trip”: flight booked, lands Fri Dec 18 at <u class="fx">2:20 pm</u></span></p>
+                <p class="tm-got"><svg viewBox="0 0 40 50"><use href="#ac"/></svg><span>hotel booked on Monday: the <u class="fx">Seaside Inn</u></span></p>
+                <p class="tm-got"><svg viewBox="0 0 40 50"><use href="#ac"/></svg><span>two airport shuttles compared on <u class="fx">Tuesday</u>, none booked</span></p>
+              </div>
+            </div>
+            <p class="tstep tm-a" data-st="say"><i></i><span>You land on Friday at <u class="fx">2:20 pm</u> and you are staying at the <u class="fx">Seaside Inn</u>. Of the two shuttles you compared on <u class="fx">Tuesday</u>, the shared one at 3:45 pm fits: it leaves time for your bags and stops at your hotel.</span></p>
+            <p class="tm-work"><b>✢</b> Working…</p>
+            <p class="tm-fin">✻ Worked for 9s</p>
+            <p class="tm-new"><b>❯</b> <span class="caret"></span></p>
+          </div>
+        </div>
+        <div class="pane" id="p-cx" role="tabpanel" aria-labelledby="t-cx" hidden>
+          <div class="term-body tl fin">
+            <p class="tm-q"><b>›</b> <span class="tl-q">finish the cover letter I started</span></p>
+            <p class="tstep tm-a tm-plain" data-st="say"><i></i><span>I’ll check your recent activity using the personal-context skill.</span></p>
+            <div class="tstep" data-st="2000">
+              <p class="tm-run">▸ <span class="t-wait">Running 1 command…</span><span class="t-done">Ran 1 command</span></p>
+              <p class="tm-sub">$ personal-context search “cover letter”</p>
+              <div class="t-done">
+                <p class="tm-got"><svg viewBox="0 0 40 50"><use href="#ac"/></svg><span>thread “Apply for the designer role”, in progress since Tuesday</span></p>
+                <p class="tm-got"><svg viewBox="0 0 40 50"><use href="#ac"/></svg><span>job post bookmarked: “Product designer at <u class="fx">Larkspur</u>”</span></p>
+                <p class="tm-got"><svg viewBox="0 0 40 50"><use href="#ac"/></svg><span>CV edited on <u class="fx">Wednesday</u>; “Cover letter” created, <u class="fx">two paragraphs</u> in</span></p>
+              </div>
+            </div>
+            <p class="tstep tm-a" data-st="say"><i></i><span>The letter is for the product designer role at <u class="fx">Larkspur</u> and stops after <u class="fx">two paragraphs</u>. I will write the rest from the job post you bookmarked and the CV you updated on <u class="fx">Wednesday</u>. Go ahead?</span></p>
+            <p class="tm-work"><b>•</b> Working (esc to interrupt)</p>
+            <p class="tm-fin">▸ Worked for 11s</p>
+            <p class="tm-new"><b>›</b> <span class="caret"></span></p>
+          </div>
+        </div>
+        <div class="pane" id="p-pi" role="tabpanel" aria-labelledby="t-pi" hidden>
+          <div class="term-body tl fin pi">
+            <p class="tm-q"><span class="tl-q">write a follow-up to the plumber</span></p>
+            <div class="tstep" data-st="1000">
+              <p class="tm-pi"><b>[skill]</b> personal-context<span class="t-wait"> …</span><span class="t-done">:1-200 <em>(ctrl+o to expand)</em></span></p>
+            </div>
+            <div class="tstep" data-st="1900">
+              <p class="tm-pi"><b>$</b> personal-context search “plumber” <em>(timeout 60s)</em></p>
+              <div class="t-done">
+                <p class="tm-got"><svg viewBox="0 0 40 50"><use href="#ac"/></svg><span>thread “Fix the leaking kitchen tap”, in progress since <u class="fx">Tuesday</u></span></p>
+                <p class="tm-got"><svg viewBox="0 0 40 50"><use href="#ac"/></svg><span>message sent to the plumber at 4:18 pm, then <u class="fx">three photos</u> of the tap</span></p>
+                <p class="tm-got"><svg viewBox="0 0 40 50"><use href="#ac"/></svg><span><u class="fx">no reply</u> since</span></p>
+                <p class="tm-pi tm-took"><em>Took 1.0s</em></p>
+              </div>
+            </div>
+            <p class="tstep tm-a tm-bare" data-st="say"><span>You wrote to him on <u class="fx">Tuesday</u> and sent <u class="fx">three photos</u> of the tap; there is <u class="fx">no reply</u> yet. I wrote a short follow-up that mentions the photos and asks if he can come this week. It is in <b>follow-up.txt</b>.</span></p>
+            <p class="tm-work"><b>⠋</b> Working…</p>
+            <p class="tm-new tm-box"><span class="caret"></span></p>
+            <p class="tm-foot"><span>~/Desktop</span><span>claude-sonnet-5-5 • medium</span></p>
+          </div>
+        </div>
+        <div class="pane" id="p-hm" role="tabpanel" aria-labelledby="t-hm" hidden>
+          <div class="term-body tl fin hm">
+            <p class="tm-q tm-ruled"><b>❯</b> <span class="tl-q">what’s left for Saturday’s party?</span></p>
+            <div class="tstep" data-st="900">
+              <p class="tm-hm"><b>📚</b> Skill personal-context</p>
+            </div>
+            <div class="tstep" data-st="1900">
+              <p class="tm-hm"><b>💻</b> $ personal-context search “birthday party”<span class="t-done"> <em>1.3s</em></span></p>
+              <div class="t-done">
+                <p class="tm-got"><svg viewBox="0 0 40 50"><use href="#ac"/></svg><span>thread “Plan Maya’s birthday party”, in progress since Monday</span></p>
+                <p class="tm-got"><svg viewBox="0 0 40 50"><use href="#ac"/></svg><span>cake ordered Tuesday, pickup <u class="fx">Saturday 10 am</u>; invites sent to 12, <u class="fx">9 said yes</u></span></p>
+                <p class="tm-got"><svg viewBox="0 0 40 50"><use href="#ac"/></svg><span>balloons and candles <u class="fx">left in the cart</u> on Wednesday</span></p>
+              </div>
+            </div>
+            <div class="tstep tm-a tm-says" data-st="say"><p class="tm-hm-name">☤ Hermes</p><span>Two things. The balloons and candles are still <u class="fx">in the cart</u>, not ordered. Three of the twelve invites have no reply; <u class="fx">9 said yes</u>. The cake is ordered: pick it up <u class="fx">Saturday at 10 am</u>. Want a reminder on Friday evening?</span></div>
+            <p class="tm-work"><b>☤</b> Working…</p>
+            <p class="tm-fin">─ 7.4s · read 1 skill · ran 1 command</p>
+            <p class="tm-new"><b>❯</b> <span class="caret"></span></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec dark" id="ask">
+  <div class="wrap">
+    <div class="chap">
+      <p class="ch-lab"><svg viewBox="0 0 40 50" aria-hidden="true"><use href="#ac"/></svg><b>03</b><span>Built in: Just Ask</span><i></i></p>
+      <div class="ch-two">
+        <h2 class="ch-h" data-reveal>Quick question? <span>Just Ask, right here.</span></h2>
+        <p class="ch-p" data-reveal>Press <span class="nw"><kbd>⌥</kbd> <kbd>⇧</kbd> <kbd>Space</kbd></span> in any app. <b>Just Ask</b> is a small box that comes built in, for a quick question about what's on your screen: no switching apps, no screenshot, no pasting. Claude answers through your own sign‑in, seeing the window in front of you and what you did before. To point at one thing, <b class="kw" tabindex="0" data-press="t-pen">circle it with the pen</b>.</p>
+      </div>
+    </div>
+    <div class="stage">
+    <div class="jk" id="jk">
+      <div class="tw-bar jk-bar">
+        <div class="tw-seg" role="tablist" aria-label="Two ways to ask">
+          <button role="tab" id="t-ask" aria-controls="p-ask" aria-selected="true">Ask</button>
+          <button role="tab" id="t-pen" aria-controls="p-pen" aria-selected="false" tabindex="-1">Circle it</button>
+        </div>
+        <button class="tw-again" id="jkAgain" type="button" aria-label="Play again"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M13 8a5 5 0 1 1-1.6-3.7M13 2.5v2.4h-2.4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Replay</button>
+      </div>
+      <div class="pane jk-scene" id="p-ask" role="tabpanel" aria-labelledby="t-ask">
+        <div class="jk-win">
+          <div class="jk-tabs"><i></i><i></i><i></i><span class="jk-tab"><em style="background:#0E7C86"></em><span>Shared shuttle, MIA to South Beach</span><b>×</b></span><u>+</u></div>
+          <div class="jk-tool"><span class="jk-nav">←<s>→</s>↻</span><span class="jk-url"><svg viewBox="0 0 12 12" aria-hidden="true"><rect x="2.5" y="5.2" width="7" height="5" rx="1.2"/><path d="M4.2 5.2V3.8a1.8 1.8 0 0 1 3.6 0v1.4" fill="none" stroke="currentColor" stroke-width="1.2"/></svg>suncoastshuttle.com/miami-airport/south-beach</span><span class="jk-me"></span></div>
+          <div class="jk-page jk-ss">
+            <div class="jk-top"><span class="jk-logo"><i></i>Suncoast Shuttle</span><span class="jk-links"><a>Airport rides</a><a>Cruise port</a><a>Groups</a><a>Help</a></span><span class="jk-sign">Sign in</span></div>
+            <div class="jk-find"><span><small>From</small>Miami Intl (MIA)</span><span><small>To</small>South Beach hotels</span><span><small>Date</small>Fri, Dec 18</span><span><small>Riders</small>2 adults</span><b>Change</b></div>
+            <div class="jk-list">
+              <p class="jk-h">Shared shuttle, MIA to South Beach<small>5 rides · earliest first</small></p>
+              <p class="jk-ride"><b>2:30 pm</b><span><strong>MIA Arrivals, door 7 → your hotel</strong><small>35 min · 6 seats left</small></span><em>$34<small>per person</small></em><i>Select</i></p>
+              <p class="jk-ride"><b>3:45 pm</b><span><strong>MIA Arrivals, door 7 → your hotel</strong><small>35 min · 4 seats left</small></span><u>Popular</u><em>$34<small>per person</small></em><i>Select</i></p>
+              <p class="jk-ride"><b>4:30 pm</b><span><strong>MIA Arrivals, door 7 → your hotel</strong><small>40 min · 9 seats left</small></span><em>$34<small>per person</small></em><i>Select</i></p>
+              <p class="jk-ride"><b>5:15 pm</b><span><strong>MIA Arrivals, door 7 → your hotel</strong><small>45 min · 2 seats left</small></span><u>Almost full</u><em>$31<small>per person</small></em><i>Select</i></p>
+              <p class="jk-ride"><b>6:00 pm</b><span><strong>MIA Arrivals, door 7 → your hotel</strong><small>40 min · 11 seats left</small></span><em>$31<small>per person</small></em><i>Select</i></p>
+            </div>
+          </div>
+        </div>
+        <div class="jk-keys" aria-hidden="true"><kbd>⌥</kbd><kbd>⇧</kbd><kbd>Space</kbd></div>
+        <div class="jk-box">
+          <div class="jk-grip"><i></i><b>×</b></div>
+          <div class="jk-talk">
+            <p class="jk-q">which of these works with my flight?</p>
+            <p class="jk-look off"><span class="jk-dots"><i></i><i></i><i></i></span>Looking in your record</p>
+            <p class="jk-a">The 3:45 pm. Your flight lands at 2:20 pm, so the 2:30 is too tight with bags to pick up. It drops you at the Seaside Inn, the hotel you booked on Monday.</p>
+          </div>
+          <div class="jk-where"><i class="jk-app"></i><b>Chrome</b><span>Shared shuttle, MIA to South Beach</span><em></em></div>
+          <div class="jk-ask"><svg class="jk-mark" viewBox="0 0 64 64" aria-hidden="true"><use href="#sq"/></svg><span class="jk-in" data-ph="Ask a follow-up" data-first="Ask about this" data-next="Ask a follow-up" data-full="which of these works with my flight?"></span><span class="jk-pen"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.6 3.4l3 3L7 16l-3.8.8L4 13z"/><path d="M11.8 5.2l3 3"/></svg></span><span class="jk-send"><b>↑</b><i></i></span></div>
+        </div>
+      </div>
+      <div class="pane jk-scene" id="p-pen" role="tabpanel" aria-labelledby="t-pen" hidden>
+        <div class="jk-win">
+          <div class="jk-tabs"><i></i><i></i><i></i><span class="jk-tab"><em style="background:#1F3A2E"></em><span>Cordless vacuums · Marlow Home</span><b>×</b></span><u>+</u></div>
+          <div class="jk-tool"><span class="jk-nav">←<s>→</s>↻</span><span class="jk-url"><svg viewBox="0 0 12 12" aria-hidden="true"><rect x="2.5" y="5.2" width="7" height="5" rx="1.2"/><path d="M4.2 5.2V3.8a1.8 1.8 0 0 1 3.6 0v1.4" fill="none" stroke="currentColor" stroke-width="1.2"/></svg>marlowhome.com/search?q=cordless+vacuum</span><span class="jk-me"></span></div>
+          <div class="jk-page jk-mh">
+            <div class="jk-top"><span class="jk-logo">Marlow Home</span><span class="jk-seek jk-typed">cordless vacuum</span><span class="jk-sign">Account</span><span class="jk-sign">Cart · 0</span></div>
+            <div class="jk-cats"><a>Furniture</a><a>Kitchen</a><a>Bedding</a><a class="on">Vacuums &amp; floor care</a><a>Lighting</a><a>Outdoor</a><a>Sale</a></div>
+            <div class="jk-res">
+              <p class="jk-h">Cordless vacuums<small>24 results</small></p>
+              <p class="jk-filt"><span>Brand</span><span>Price</span><span>Run time</span><span>Rating</span><u>Sort: Best match</u></p>
+              <div class="jk-grid">
+                <div class="jk-card"><span class="jk-im"><svg viewBox="0 0 240 260" style="--v:#3B7DD8"><use href="#vacb"/></svg></span><small>Brightwell</small><b>Glide 2 cordless stick</b><span class="jk-stars"><b>★★★★★</b>4.3 <a>(911)</a></span><span class="jk-pr">$199.00</span><em>Free delivery Mon, Dec 21</em></div>
+                <div class="jk-card jk-ringed"><span class="jk-im"><svg viewBox="0 0 240 260" style="--v:#E4572E"><use href="#vac"/></svg></span><small>Alder</small><b>S8 cordless vacuum</b><span class="jk-stars"><b>★★★★★</b>4.6 <a>(2,184)</a></span><span class="jk-pr">$279.99<s>$329.99</s></span><em>Free delivery Sat, Dec 19</em><svg class="jk-ring" viewBox="0 0 200 240" preserveAspectRatio="none" aria-hidden="true"><path d="M72 8C124 -2 190 20 195 98c5 78-32 136-95 139C38 240 3 186 5 112 7 44 44 4 106 6"/><polyline points=""/></svg></div>
+                <div class="jk-card"><span class="jk-im"><svg viewBox="0 0 240 260" style="--v:#6C63C7" style="transform:scaleX(-1)"><use href="#vac"/></svg></span><small>Alder</small><b>S6 cordless vacuum</b><span class="jk-stars"><b>★★★★★</b>4.5 <a>(1,402)</a></span><span class="jk-pr">$229.99</span><em>Free delivery Sat, Dec 19</em></div>
+                <div class="jk-card"><span class="jk-im"><svg viewBox="0 0 240 260" style="--v:#1F9E8F"><use href="#vach"/></svg></span><small>Pico</small><b>Mini handheld</b><span class="jk-stars"><b>★★★★★</b>4.4 <a>(3,077)</a></span><span class="jk-pr">$89.00<s>$99.00</s></span><em>Pickup today</em></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="jk-keys" aria-hidden="true"><kbd>⌥</kbd><kbd>⇧</kbd><kbd>Space</kbd></div>
+        <svg class="jk-cur off" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3l14 8.5-6.2 1.3L16 20l-2.6 1.2-3.2-7.1L5.6 18z"/></svg>
+        <div class="jk-box">
+          <div class="jk-grip"><i></i><b>×</b></div>
+          <div class="jk-talk">
+            <p class="jk-q">is this the one I looked at yesterday?</p>
+            <p class="jk-marks"><span class="jk-crop" aria-label="The marked part of the page"><i><svg viewBox="0 0 240 260" style="--v:#E4572E"><use href="#vac"/></svg></i><u></u><u></u><u></u><u></u><u></u></span></p>
+            <p class="jk-look off"><span class="jk-dots"><i></i><i></i><i></i></span>Looking in your record</p>
+            <p class="jk-a">Yes, the same Alder S8. On the other store’s page it was $299.99 with delivery on Monday, so this one is $20 less and two days sooner.</p>
+          </div>
+          <div class="jk-where"><i class="jk-app"></i><b>Chrome</b><span>Cordless vacuums · Marlow Home</span><u class="jk-chip">1 marked ×</u><em></em></div>
+          <div class="jk-ask"><svg class="jk-mark" viewBox="0 0 64 64" aria-hidden="true"><use href="#sq"/></svg><span class="jk-in" data-ph="Ask a follow-up" data-first="Mark it on the screen, then ask" data-next="Ask a follow-up" data-full="is this the one I looked at yesterday?"></span><span class="jk-pen"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.6 3.4l3 3L7 16l-3.8.8L4 13z"/><path d="M11.8 5.2l3 3"/></svg></span><span class="jk-send"><b>↑</b><i></i></span></div>
+        </div>
+      </div>
+    </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec light" id="privacy">
+  <div class="wrap">
+    <p class="no" aria-hidden="true">04</p>
+    <div class="sec-text wide" data-reveal>
+      <p class="lab"><i></i><b>04</b>Privacy</p>
+      <h2><span>Your record stays on your Mac.</span></h2>
+      <p>Your actions and threads are files in a folder on your disk. No account with us, no server of ours.</p>
+    </div>
+    <div class="pv" data-reveal>
+      <div class="pv-mac">
+        <p class="pv-cap"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="11" rx="1.6"/><path d="M2 19h20"/></svg>Stored on your Mac</p>
+        <ul>
+          <li><b>Actions</b><span>What you clicked, typed, opened and copied, in words.</span></li>
+          <li><b>Screenshots</b><span>The window in front, at the moments that matter. Deleted after 7 days; a thread in progress keeps its own while you work on it.</span></li>
+          <li><b>Threads</b><span>The things you are getting done, and where each one stands.</span></li>
+          <li><b>Documents</b><span>The edits you made, never a copy of the file.</span></li>
+        </ul>
+      </div>
+      <div class="pv-mac pv-not">
+        <p class="pv-cap"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M6 18L18 6"/></svg>Never recorded</p>
+        <ul>
+          <li><b>Passwords</b><span>Anything typed into a password, card number or verification code field.</span></li>
+          <li><b>Private windows</b><span>Private browsing is left alone.</span></li>
+          <li><b>Secrets on screen</b><span>A screenshot showing a card number, a one-time code or an API key is not saved.</span></li>
+          <li><b>Apps you exclude</b><span>1Password, Keychain Access and bank addresses by default. Add your own.</span></li>
+        </ul>
+      </div>
+    </div>
+    <p class="pv-ctl" data-reveal>Pause recording from the board at any time. <code>upc forget</code> deletes any span of time, or one app within it.</p>
+    <a class="more" href="https://github.com/CaoYuanpu/universal-personal-context/blob/main/docs/privacy.md">Read the privacy page <svg class="ico"><use href="#i-arrow"/></svg></a>
+  </div>
+</section>
+
+<section class="install" id="install">
+  <i class="dots" data-fade="80 60 60 90 10 72" aria-hidden="true"></i>
+  <svg class="float f1" viewBox="0 0 40 50" aria-hidden="true"><use href="#ac-line"/></svg>
+  <svg class="float f2" viewBox="0 0 40 50" aria-hidden="true"><use href="#ac-line"/></svg>
+  <svg class="float f4" viewBox="0 0 40 50" aria-hidden="true"><use href="#ac-line"/></svg>
+  <div class="wrap install-in">
+    <svg class="install-sq" viewBox="0 0 64 64" aria-hidden="true">
+      <g transform="translate(3 2.5)" fill="currentColor">
+        <g class="isq-tail"><path d="M30 56 C16 56 6 47 6 34 C6 25 12 22 12 15 C12 10 9 8.5 6 8.5 C10 2.5 22 2 27 9 C31 15 26 22 23.5 28 C21 35 23 46 30 52 Z"/><path d="M26 51.5 C17 50 10.6 43 10.6 34 C10.6 27 16 22.5 16.8 15.5 C17.2 12 15.6 9.4 12.6 8 C17 7.6 20.6 10.6 20.4 15.6 C20 23 14.6 28 14.6 34 C14.6 41 18.5 46.5 26 49.5 Z" fill="#FFE9D2"/></g>
+        <path d="M29.5 56 C26.5 45 30 33 40 28 C49.5 33 52.5 45 49.5 56 Z"/>
+        <ellipse cx="44" cy="46.5" rx="4.6" ry="8" fill="#FFE9D2"/>
+        <path d="M36.2 56 C34.2 50.5 36.8 45.8 41.5 45" fill="none" stroke="#C84E1B" stroke-width="1" stroke-linecap="round"/>
+        <g class="isq-head">
+          <g class="isq-ear"><path d="M35.2 18 C33.4 13 34 9 36.2 6.1 C40.2 7.5 43.2 10.5 43.8 14.5 Z"/><path d="M37.3 15.6 C36.5 12.9 36.7 10.4 37.6 8.7 C39.7 9.9 41.3 11.7 41.9 13.9 Z" fill="#FFD2B0"/></g>
+          <circle cx="43" cy="22.3" r="9.2"/>
+          <circle cx="48.4" cy="26.3" r="2.3" fill="#FFC9A6" opacity=".9"/>
+          <g fill="none" stroke="#1B1426" stroke-width=".4" stroke-linecap="round"><path d="M51.4 24.5 L56.2 23.3"/><path d="M51.2 25.8 L55.8 26.8"/></g>
+          <circle cx="51.9" cy="22.9" r="1.05" fill="#5B2A11"/>
+          <ellipse class="isq-eye" cx="46.1" cy="20.9" rx="2.1" ry="2.1" fill="#1B1426"/>
+          <circle cx="46.8" cy="20.2" r=".55" fill="#FFF5E6"/>
+        </g>
+      </g>
+    </svg>
+    <h2>Start your stash.</h2>
+    <div class="cmd">
+      <span class="cmd-sign" aria-hidden="true">$</span>
+      <code class="cmd-text" tabindex="0">curl -fsSL https://raw.githubusercontent.com/CaoYuanpu/universal-personal-context/main/install.sh | bash</code>
+      <button class="cmd-copy" type="button" aria-label="Copy the install line"><svg class="ico i-a"><use href="#i-copy"/></svg><svg class="ico i-b" viewBox="0 0 40 50"><use href="#ac"/></svg></button>
+    </div>
+    <ul class="ticks"><li>macOS 13 or newer</li><li>Apple silicon</li><li>Needs a Claude subscription</li></ul>
+    <ul class="notes">
+      <li class="notes-ac" aria-hidden="true"><svg viewBox="0 0 40 50"><use href="#ac"/></svg></li>
+      <li><h3><b>1</b>Paste the line</h3><p>In Terminal. Nothing has to be on the Mac first. A minute or two, and the app opens.</p></li>
+      <li><h3><b>2</b>Allow two permissions</h3><p>Accessibility and Screen Recording, which macOS lets only you turn on. Then sign in to Claude.</p></li>
+      <li><h3><b>3</b>Connect your agents</h3><p>One click on Connect for each agent found on this Mac.</p></li>
+    </ul>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <div class="foot-brand"><svg><use href="#sq"/></svg><div><p class="foot-name">Universal Personal Context</p><p class="foot-line">Squirrels away what you do, for your agents.</p></div></div>
+    <nav class="foot-links" aria-label="Footer">
+      <a href="https://github.com/CaoYuanpu/universal-personal-context">GitHub</a>
+      <a href="https://discord.gg/PfhqR6DTq">Discord</a>
+      <a href="https://github.com/CaoYuanpu/universal-personal-context#readme">Docs</a>
+      <a href="#privacy">Privacy</a>
+    </nav>
+    <p class="foot-legal">Apache 2.0 · Developer preview</p>
+  </div>
+  <p class="foot-big" aria-hidden="true">Personal Context</p>
+</footer>
+
+<p class="sr" role="status" aria-live="polite" id="said"></p>
+
+</body>
+</html>
