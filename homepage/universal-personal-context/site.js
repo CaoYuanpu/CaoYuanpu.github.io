@@ -360,7 +360,7 @@
       for (var n = 0; n < 6; n++) {
         var b = bits[slot * 6 + n], v = SOIL[n];
         if (u <= 0 || u >= 1) { b.setAttribute("opacity", "0"); continue; }
-        b.setAttribute("cx", (HOLE.x + v[0] * 58 * u * size).toFixed(1));
+        b.setAttribute("cx", (HOLE.x + v[0] * 46 * u * size).toFixed(1));
         b.setAttribute("cy", (500 - (v[1] * 150 * u - 190 * u * u) * size).toFixed(1));
         b.setAttribute("r", (v[2] * size * (1 - 0.5 * u)).toFixed(2));
         b.setAttribute("opacity", (u < 0.7 ? 1 : 1 - (u - 0.7) / 0.3).toFixed(2));
