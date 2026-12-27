@@ -726,7 +726,7 @@ h1 .ln:nth-child(2) > span { color: var(--main-deep); }
 .tc:hover::after { animation: sheen .7s ease-out; }
 .install .dots { -webkit-mask-image: radial-gradient(60% 90% at 80% 60%, #000 10%, transparent 72%); mask-image: radial-gradient(60% 90% at 80% 60%, #000 10%, transparent 72%); }
 .install .float { color: rgba(59, 42, 140, .3); }
-.install .f1 { left: 62%; top: 16%; } .install .f2 { left: 92%; top: 30%; } .install .f4 { left: 48%; top: 74%; }
+.install .f1 { left: 62%; top: 16%; } .install .f2 { left: 92%; top: 30%; } .install .f4 { left: 48%; top: 88%; }
 
 @keyframes sheen { to { left: 130%; } }
 @keyframes floaty { 0%, 100% { transform: translateY(0) rotate(-9deg); } 50% { transform: translateY(-18px) rotate(9deg); } }
