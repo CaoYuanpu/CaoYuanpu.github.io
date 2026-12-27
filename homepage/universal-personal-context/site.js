@@ -841,9 +841,11 @@
     if (!group || !$("p-" + name)) return;
     var lit = name === "thread" ? "board" : name;
     sizeWindow();
+    // the others go first: with two open at once the page is taller for a moment, and the browser scrolls to make up for it
+    group.forEach(function (n) { if (n !== name && $("p-" + n)) $("p-" + n).hidden = true; });
     group.forEach(function (n) {
       var pane = $("p-" + n), tab = $("t-" + n), on = n === lit;
-      if (pane) { pane.hidden = n !== name; if (n === name) { pane.scrollTop = 0; play(pane); } }
+      if (pane && n === name) { pane.hidden = false; pane.scrollTop = 0; play(pane); }
       if (!tab) return;
       tab.setAttribute("aria-selected", on ? "true" : "false");
       tab.tabIndex = on ? 0 : -1;
